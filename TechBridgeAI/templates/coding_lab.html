@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Coding Lab | TechBridge AI{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="eyebrow">SELECTED COURSE PRACTICE</div><h1>{{ selected_course.title }} Coding Lab</h1><p class="muted">These practice problems belong to the course you selected.</p></div>
+  <a class="btn btn-outline-light" href="{{ url_for('course_detail', course_id=selected_course.id) }}">Back to course</a>
+</div>
+<div class="glass-card mb-4">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div><span class="tag">{{ selected_course.level }} · {{ selected_course.language }}</span><h5 class="mt-3 mb-1">{{ selected_course.title }}</h5><p class="muted mb-0">Switch between courses you have selected.</p></div>
+    <div><label for="labCourse" class="form-label">Selected course</label>
+      <select id="labCourse" class="form-select" onchange="window.location.href='{{ url_for('coding_lab') }}?course_id='+this.value">
+      {% for course in enrolled_courses %}<option value="{{ course.id }}" {% if selected_course.id == course.id %}selected{% endif %}>{{ course.title }}</option>{% endfor %}
+      </select>
+    </div>
+  </div>
+</div>
+<h3 class="mb-3">Practice problems</h3>
+<div class="row g-3">
+{% for task in practice_tasks %}
+  <div class="col-md-6"><div class="glass-card h-100"><div class="d-flex align-items-center gap-2 mb-2"><span class="lesson-number">{{ loop.index }}</span><span class="tag">Practice {{ loop.index }}</span></div><h5>{{ task[0] }}</h5><p class="muted mb-0">{{ task[1] }}</p></div></div>
+{% endfor %}
+</div>
+{% if selected_course.language|lower in ['html', 'css', 'javascript', 'html/css/javascript', 'bootstrap'] %}
+<div class="page-head mt-4"><div><h4>Web coding playground</h4><p class="muted">Edit HTML, CSS and JavaScript, then preview your page.</p></div><button id="runCode" class="btn btn-primary"><i class="fa-solid fa-play me-1"></i> Run preview</button></div>
+<div class="editor-grid">
+<div class="editor-panel"><label>HTML</label><textarea id="htmlCode" spellcheck="false"><main class="profile"><h1>My Learning Profile</h1><p>I'm learning web development at TechBridge AI.</p><button id="helloButton">Say hello</button></main></textarea></div>
+<div class="editor-panel"><label>CSS</label><textarea id="cssCode" spellcheck="false">body { font-family: Arial, sans-serif; padding: 24px; } .profile { max-width: 520px; padding: 24px; border-radius: 16px; background: #f1edff; } h1 { color: #7047eb; }</textarea></div>
+<div class="editor-panel"><label>JavaScript</label><textarea id="jsCode" spellcheck="false">document.getElementById("helloButton").addEventListener("click", () => { alert("Keep learning!"); });</textarea></div>
+</div><div class="preview-head mt-4"><b>Live preview</b><span class="muted">Runs in a sandboxed browser frame</span></div><iframe id="previewFrame" class="preview-frame" sandbox="allow-scripts"></iframe>
+{% else %}
+<div class="glass-card mt-4"><h5>Need help solving a problem?</h5><p class="muted">Ask the TechBridge AI Tutor for hints, explanations or debugging help.</p><a class="btn btn-outline-light" href="{{ url_for('tutor') }}">Ask AI Tutor</a><p class="small muted mt-3 mb-0">The browser playground currently previews HTML, CSS and JavaScript. It does not execute Python, C, C++, Java, PHP or SQL code.</p></div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if selected_course.language|lower in ['html', 'css', 'javascript', 'html/css/javascript', 'bootstrap'] %}<script src="{{ url_for('static', filename='js/coding-lab.js') }}"></script>{% endif %}
+{% endblock %}

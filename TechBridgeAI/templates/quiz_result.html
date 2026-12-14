@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Quiz result | TechBridge AI{% endblock %}
+{% block content %}<div class="auth-wrap"><div class="auth-card text-center"><div class="course-icon mx-auto"><i class="fa-solid fa-award"></i></div><div class="eyebrow mt-3">QUIZ COMPLETED</div><h2>{{ quiz.title }}</h2><div class="score-number">{{ score }} <small>/ {{ total }}</small></div><p class="muted">Your score: {{ ((score / total) * 100)|round|int if total else 0 }}%</p><a href="{{ url_for('quizzes') }}" class="btn btn-primary">Try another quiz</a></div></div>{% endblock %}

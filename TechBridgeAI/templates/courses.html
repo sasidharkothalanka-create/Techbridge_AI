@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Courses | TechBridge AI{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="eyebrow">COURSE LIBRARY</div>
+    <h1>Choose your learning path</h1>
+    <p class="muted">Explore technology, design, creativity and communication courses. Enroll in the skills you want to build.</p>
+  </div>
+  <span class="tag">{{ courses|length }} courses</span>
+</div>
+
+<div class="glass-card mb-4">
+  <div class="row g-2 align-items-center">
+    <div class="col-md-8">
+      <input id="courseSearch" class="form-control" type="search" placeholder="Search courses or skills..." aria-label="Search courses">
+    </div>
+    <div class="col-md-4">
+      <select id="courseLevel" class="form-select" aria-label="Filter by level">
+        <option value="">All levels</option>
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3" id="courseGrid">
+{% for c in courses %}
+  <div class="col-md-6 col-lg-4 course-item" data-search="{{ (c.title ~ ' ' ~ c.language ~ ' ' ~ c.description)|lower }}" data-level="{{ c.level|lower }}">
+    <div class="glass-card course-card h-100 d-flex flex-column">
+      <div class="course-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <span class="tag">{{ c.level }} · {{ c.language }}</span>
+      <h5 class="mt-3">{{ c.title }}</h5>
+      <p class="muted">{{ c.description }}</p>
+      <div class="small muted mb-3">{{ c.lessons|length }} learning lessons</div>
+      <div class="mt-auto">
+        <a class="btn btn-outline-light w-100" href="{{ url_for('course_detail', course_id=c.id) }}">View course</a>
+      </div>
+    </div>
+  </div>
+{% else %}
+  <div class="col-12"><div class="empty-state">No courses have been added yet.</div></div>
+{% endfor %}
+</div>
+<div id="noCourseMatches" class="empty-state mt-3" hidden>No courses match your search. Try another keyword or level.</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const search = document.getElementById("courseSearch");
+  const level = document.getElementById("courseLevel");
+  const cards = [...document.querySelectorAll(".course-item")];
+  const empty = document.getElementById("noCourseMatches");
+  function filterCourses() {
+    const term = search.value.trim().toLowerCase();
+    const selectedLevel = level.value;
+    let visible = 0;
+    cards.forEach(card => {
+      const matches = card.dataset.search.includes(term) &&
+        (!selectedLevel || card.dataset.level === selectedLevel);
+      card.hidden = !matches;
+      if (matches) visible++;
+    });
+    empty.hidden = visible !== 0;
+  }
+  search.addEventListener("input", filterCourses);
+  level.addEventListener("change", filterCourses);
+});
+</script>
+{% endblock %}

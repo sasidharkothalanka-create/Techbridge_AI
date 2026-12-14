@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block title %}TechBridge AI | Learn to code{% endblock %}
+{% block content %}
+<section class="hero p-4 p-lg-5">
+ <div class="row align-items-center g-4">
+  <div class="col-lg-7">
+   <div class="eyebrow"><i class="fa-solid fa-sparkles"></i> YOUR AI-POWERED LEARNING COMPANION</div>
+   <h1 class="display-4 fw-bold mt-3">Build skills.<br><span class="gradient-text">Bridge your future.</span></h1>
+   <p class="lead muted mt-3">Learn programming with guided courses, hands-on practice and an AI tutor that explains code in a way you understand.</p>
+   <div class="d-flex flex-wrap gap-2 mt-4"><a class="btn btn-primary btn-lg" href="{{ url_for('register') }}">Start learning <i class="fa-solid fa-arrow-right ms-1"></i></a><a class="btn btn-outline-light btn-lg" href="{{ url_for('courses') }}">Explore courses</a></div>
+   <div class="hero-stats mt-4"><span><b>7+</b> learning topics</span><span><b>AI</b> tutor support</span><span><b>24/7</b> self-paced</span></div>
+  </div>
+  <div class="col-lg-5"><div class="hero-panel">
+   <div class="panel-top"><span class="dot"></span><span class="dot yellow"></span><span class="dot green"></span><small>learning_session.py</small></div>
+   <pre><code><span class="code-purple">class</span> FutureDeveloper:
+    skills = [
+      <span class="code-green">"Python"</span>,
+      <span class="code-green">"Web Development"</span>,
+      <span class="code-green">"Problem Solving"</span>
+    ]
+
+    <span class="code-purple">def</span> keep_learning(self):
+      <span class="code-purple">return</span> <span class="code-green">"Your next level starts now."</span></code></pre>
+   <div class="ai-tip"><i class="fa-solid fa-wand-magic-sparkles"></i><div><b>AI Tutor is ready</b><small>Ask questions. Understand concepts. Keep building.</small></div></div>
+  </div></div>
+ </div>
+</section>
+<section class="mt-5"><div class="section-heading"><div><div class="eyebrow">LEARNING PATHS</div><h2>Explore popular courses</h2></div><a href="{{ url_for('courses') }}" class="text-link">View all <i class="fa-solid fa-arrow-right"></i></a></div>
+ <div class="row g-3">{% for c in courses %}<div class="col-md-4"><div class="glass-card course-card h-100"><div class="course-icon"><i class="fa-solid fa-code"></i></div><span class="tag">{{ c.level }}</span><h5>{{ c.title }}</h5><p class="muted">{{ c.description }}</p><a href="{{ url_for('course_detail', course_id=c.id) }}" class="text-link">Explore course →</a></div></div>{% else %}<div class="col-12"><div class="empty-state">Sample courses appear after the administrator runs the seed command.</div></div>{% endfor %}</div>
+</section>
+<section class="feature-grid mt-5"><div class="feature"><i class="fa-solid fa-robot"></i><h5>AI Programming Tutor</h5><p>Get beginner-friendly explanations and debugging guidance.</p></div><div class="feature"><i class="fa-solid fa-laptop-code"></i><h5>Practice as you learn</h5><p>Use the browser coding lab to build and preview web projects.</p></div><div class="feature"><i class="fa-solid fa-chart-line"></i><h5>Track your progress</h5><p>Monitor lessons, quiz results and learning milestones.</p></div></section>
+{% endblock %}
